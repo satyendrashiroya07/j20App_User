@@ -1,0 +1,28 @@
+server:
+  port: 9090
+
+spring:
+  application:
+    name: j20App_User
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/shiroyaj20
+    username: postgres
+    password: postgresql
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+jwt:
+  secret: VGhpc0lzQVN1ZmZpY2llbnRseUxvbmdUZXN0U2VjcmV0S2V5
+
+
+app:
+  public-endpoints:
+    - /v1/auth/**
+    - /v1/users/registration
+    - /users/login
+    - /login
