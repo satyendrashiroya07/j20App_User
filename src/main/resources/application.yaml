@@ -1,5 +1,11 @@
 server:
   port: 9090
+  ssl:
+    enabled: true
+    key-store: classpath:ssl/localhost.p12
+    key-store-type: PKCS12
+    key-store-password: changeit
+    key-alias: "1"
 
 spring:
   application:
@@ -26,3 +32,7 @@ app:
     - /v1/users/registration
     - /users/login
     - /login
+
+logging:
+  level:
+    org.springframework.security: INFO

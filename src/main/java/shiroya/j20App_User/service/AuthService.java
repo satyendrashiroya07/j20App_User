@@ -2,7 +2,6 @@ package shiroya.j20App_User.service;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import shiroya.j20App_User.config.JwtUtil;
 import shiroya.j20App_User.exception.InvalidUserIdOrPassword;
 import shiroya.j20App_User.entities.RoleEntity;
 import shiroya.j20App_User.entities.UserEntity;
@@ -12,33 +11,44 @@ import shiroya.loggingRequest.LoginRequest;
 import java.util.List;
 
 @Service
-public class AuthService
-{
+public class AuthService {
+
     private final UserRepo userRepo;
     private final PasswordEncoder passwordEncoder;
-    private final JwtUtil jwtUtil;
+    private final JwtService jwtService;
 
-    public AuthService(UserRepo userRepo, PasswordEncoder passwordEncoder, JwtUtil jwtUtil)
-    {
+    public AuthService(
+            UserRepo userRepo,
+            PasswordEncoder passwordEncoder,
+            JwtService jwtService) {
+
         this.userRepo = userRepo;
         this.passwordEncoder = passwordEncoder;
-        this.jwtUtil = jwtUtil;
+        this.jwtService = jwtService;
     }
 
-    public String userToken(LoginRequest loginRequest)
-    {
-        UserEntity user = userRepo.getByUserId(loginRequest.getUserId());
+    public String userToken(LoginRequest loginRequest) {
+
+        UserEntity user =
+                userRepo.getByUserId(loginRequest.getUserId());
 
         if (user == null ||
-                !passwordEncoder.matches(loginRequest.getPassword(), user.getPassword())) {
-            throw new InvalidUserIdOrPassword("Invalid user ID or password");
+                !passwordEncoder.matches(
+                        loginRequest.getPassword(),
+                        user.getPassword())) {
+
+            throw new InvalidUserIdOrPassword(
+                    "Invalid user ID or password"
+            );
         }
 
         String userId = user.getUserId();
-        List<String> roles = user.getRoles().stream()
+
+        List<String> roles = user.getRoles()
+                .stream()
                 .map(RoleEntity::getName)
                 .toList();
 
-        return jwtUtil.generateToken(userId, roles);
+        return jwtService.generateToken(userId, roles);
     }
 }

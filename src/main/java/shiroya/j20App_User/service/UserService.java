@@ -24,7 +24,7 @@ public class UserService
     {
         UserEntity user = getServiceUserDetails(userEntity.getUserId());
 
-        if (user==null)
+        if (user !=null)
         {
             throw new UserAlreadyExist("user already Exist");
         }
