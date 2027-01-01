@@ -14,4 +14,6 @@ public interface UserRepo extends JpaRepository<UserEntity, Long>
     UserEntity findUserByUserId(@Param("userId") String userId);
 
     UserEntity getByUserId(String userId);
+
+    boolean existsByPhoneNumber(String phoneNumber);
 }
