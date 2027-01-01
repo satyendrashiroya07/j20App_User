@@ -5,6 +5,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import shiroya.j20App_User.dto.UserRequest;
+import shiroya.j20App_User.dto.UserResponse;
 import shiroya.j20App_User.entities.UserEntity;
 import shiroya.j20App_User.service.UserService;
 
@@ -23,27 +25,27 @@ public class UserController
 
     @PostMapping("/registration")
     public ResponseEntity<String> controllerCreateUser(
-            @Valid @RequestBody UserEntity userEntity)
+            @Valid @RequestBody UserRequest userRequest)
     {
-        userService.serviceCreateUser(userEntity);
+        userService.serviceCreateUser(userRequest);
 
         return ResponseEntity.status(HttpStatus.CREATED).body("User created successfully");
     }
 
     @GetMapping("/id/{userId}")
     @PreAuthorize("hasRole('ADMIN') or #userId == authentication.name")
-    public ResponseEntity<UserEntity> getUserDetails(@PathVariable String userId)
+    public ResponseEntity<UserResponse> getUserDetails(@PathVariable String userId)
     {
-       UserEntity user =  userService.getServiceUserDetails(userId);
+       UserResponse user =  userService.getServiceUserDetails(userId);
 
         return ResponseEntity.status(HttpStatus.OK).body(user);
     }
 
     @GetMapping("/users")
     @PreAuthorize("hasRole('ADMIN')")
-    public List<UserEntity> getUserDetails()
+    public List<UserResponse> getUserDetails()
     {
-        List<UserEntity> users =  userService.getAllUserDetails();
+        List<UserResponse> users =  userService.getAllUserDetails();
 
         return users;
     }
@@ -51,7 +53,7 @@ public class UserController
 
     @PutMapping("/userId")
     @PreAuthorize("hasRole('ADMIN') or #userId == authentication.name")
-    public ResponseEntity<String> updateUserDetails(@Valid @RequestBody UserEntity userEntity)
+    public ResponseEntity<String> updateUserDetails(@Valid @RequestBody UserRequest userEntity)
     {
         userService.serviceUpdateUser(userEntity);
 
